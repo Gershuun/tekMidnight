@@ -83,15 +83,17 @@ f:SetScript("OnEvent", function()
 
 	for i=1,7 do
 		local f = _G["ChatFrame"..i]
-		local font, size = f:GetFont()
-		f:SetFont(NORMAL, size, "")
+		if f then
+			local font, size = f:GetFont()
+			f:SetFont(NORMAL, size or 12, "")
+		end
 	end
 
 	-- I have no idea why the channel list is getting fucked up
 	-- but re-setting the font obj seems to fix it
-	for i=1,MAX_CHANNEL_BUTTONS do
+	for i=1,(MAX_CHANNEL_BUTTONS or 0) do
 		local f = _G["ChannelButton"..i.."Text"]
-		f:SetFontObject(GameFontNormalSmallLeft)
+		if f then f:SetFontObject(GameFontNormalSmallLeft) end
 		-- function f:SetFont(...) error("Attempt to set font on ChannelButton"..i) end
 	end
 
